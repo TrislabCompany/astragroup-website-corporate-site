@@ -35,7 +35,7 @@ flowchart LR
 
 `public/_headers` holds the headers and caching; `scripts/write-config.mjs` is not changed at deploy. Two rules in `_headers` with the same path don't add up (only the last counts), so keep one rule `/*`. Astro writes styles and scripts to files, never inline (`astro.config.mjs`), so the Content-Security-Policy needs no `'unsafe-inline'`. If you add a third-party script, font or image, add its origin to the policy.
 
-Check routing and headers locally with `wrangler pages dev` ([getting-started.md](getting-started.md)).
+Check routing and headers locally with `pnpm pages`, which runs `wrangler pages dev` ([getting-started.md](getting-started.md)).
 
 ## 4. Environment values
 

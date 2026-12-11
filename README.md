@@ -33,7 +33,7 @@ How a change moves between them is in [docs/deployment.md](docs/deployment.md). 
 
 ## Work on it
 
-1. `pnpm install`, then `pnpm dev`, and open <http://localhost:4321>.
+1. `pnpm install`, then `pnpm dev`, and open <http://localhost:21506>.
 2. Run `pnpm test` and `pnpm test:a11y` before every push ([docs/getting-started.md](docs/getting-started.md)).
 3. Every change is a PR to `main`. `ci / ci` must pass and a code owner must approve. A merge deploys to `dev`.
 

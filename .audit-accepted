@@ -1,0 +1,7 @@
+# Advisories the daily audit (.github/workflows/audit.yml) accepts for now.
+# One advisory URL or GHSA id per line, with this line right above it:
+#   # reason: <why it doesn't apply or can't be fixed yet>; expires: YYYY-MM-DD
+# An entry without a reason, or past its expiry date, fails the audit.
+
+# reason: glob 7.2.3 only reaches dev tools (pa11y-ci via globby 7, @lhci/cli via rimraf 3) that run on our own CI paths, which hold no braces; the only fix is glob 14, which those packages can't use; expires: 2027-03-05
+GHSA-c6wh-w8c3-cv3g

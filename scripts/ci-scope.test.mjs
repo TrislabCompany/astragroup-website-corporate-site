@@ -5,8 +5,14 @@ import { CHECKS, checksFor, isPrefixed, scope } from "./ci-scope.mjs";
 const on = (result) => CHECKS.filter((c) => result.checks[c]);
 
 test("docs and repository settings run nothing", () => {
-  const r = scope(["docs/deployment.md", "README.md", "renovate.json", ".github/workflows/release.yml"]);
+  const r = scope(["docs/deployment.md", "CHANGELOG.md", "renovate.json", ".github/workflows/release.yml", ".github/workflows/template-update.yml"]);
   assert.deepEqual(on(r), []);
+});
+
+test("the documents that repeat the ports, and the Docker files, run the unit tests", () => {
+  for (const file of ["docs/local-ports.md", "docs/getting-started.md", "README.md", "docker-compose.yml", "Dockerfile", ".dockerignore"]) {
+    assert.deepEqual(on(scope([file])), ["unit"], file);
+  }
 });
 
 test("a site file runs everything on every page", () => {
