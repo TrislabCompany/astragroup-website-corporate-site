@@ -2,6 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import local from "./ports.json" with { type: "json" };
 import { alternatesOfPage, sitemapWithoutNoindex } from "./src/components/seo/sitemap.mjs";
 import site, { languages } from "./src/site.config";
 
@@ -46,6 +47,8 @@ const rootRedirect = {
 export default defineConfig({
   output: "static",
   site: site.url,
+  // The local ports are the site's own block, from ports.json (docs/local-ports.md).
+  server: ({ command }) => ({ host: "127.0.0.1", port: command === "preview" ? local.ports.app_preview : local.ports.app_dev }),
   redirects: prefixed ? { "/": `/${site.defaultLanguage}` } : {},
   integrations: [
     rootRedirect,
@@ -73,6 +76,9 @@ export default defineConfig({
     format: "file",
   },
   vite: {
+    // A taken port stops the server instead of moving it to the next one.
+    server: { strictPort: true },
+    preview: { strictPort: true },
     build: {
       assetsInlineLimit: 0,
     },

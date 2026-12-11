@@ -10,15 +10,19 @@
 //   - Lighthouse CI on the pages in lighthouserc.json, with the score and Core Web Vitals limits there
 // Reports go to .quality/. QUALITY_BASE_URL checks a running site instead of serving dist/.
 // QUALITY_PAGES (space-separated paths, from scripts/ci-scope.mjs) checks only those pages.
-// QUALITY_PORT serves dist/ on another port than 8788, when that one is taken.
+// QUALITY_PORT serves dist/ on another port than the app port of ports.json, when that one
+// is taken (docker compose uses it too).
 
 import { spawn } from "node:child_process";
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { isAbsolute } from "node:path";
 import { pathToFileURL } from "node:url";
+import { pagesArgs, readPorts } from "./ports.mjs";
 
 const OUT = ".quality";
-const PORT = Number(process.env.QUALITY_PORT ?? 8788);
+const LOCAL = readPorts();
+const PORT = Number(process.env.QUALITY_PORT ?? LOCAL.ports.app);
 const SITE = `${OUT}/site`;
 
 /** The <loc> URLs of a sitemap. */
@@ -154,10 +158,21 @@ async function prepareSite() {
   if ((await run("node", ["scripts/write-config.mjs", SITE], env)) !== 0) throw new Error("quality: write-config.mjs failed.");
 }
 
+/** Whether something already listens on the port, such as `docker compose up`. */
+function taken(port) {
+  return new Promise((resolve) => {
+    const probe = createServer()
+      .once("error", () => resolve(true))
+      .listen(port, "127.0.0.1", () => probe.close(() => resolve(false)));
+  });
+}
+
 async function serve(base) {
+  // Otherwise the checks would pass or fail on the other server's pages.
+  if (await taken(PORT)) throw new Error(`quality: port ${PORT} is taken. Stop what uses it (docker compose down) or set QUALITY_PORT.`);
   await prepareSite();
   // No shared stdio: a pipe held open by workerd would keep this script from ending.
-  const child = spawn("pnpm", ["exec", "wrangler", "pages", "dev", SITE, "--port", String(PORT), "--ip", "127.0.0.1"], {
+  const child = spawn("pnpm", ["exec", "wrangler", ...pagesArgs(SITE, LOCAL, { port: PORT })], {
     stdio: "ignore",
     shell: process.platform === "win32",
     detached: process.platform !== "win32",

@@ -1,6 +1,6 @@
 # Dependencies
 
-The site's dependencies are the npm packages in `package.json` (Astro and the build and test tools), pnpm and Node, and the GitHub Actions in `.github/`. Every version is pinned exactly, and `pnpm-lock.yaml` pins everything they depend on in turn. CI installs with `pnpm install --frozen-lockfile`, so a build uses exactly what the lock file says.
+The site's dependencies are the npm packages in `package.json` (Astro and the build and test tools), pnpm and Node, the GitHub Actions in `.github/` and the Node image in `Dockerfile` (local only). Every version is pinned exactly, and `pnpm-lock.yaml` pins everything they depend on in turn. CI installs with `pnpm install --frozen-lockfile`, so a build uses exactly what the lock file says.
 
 Two tools keep the pins current and safe. Both work through PRs and GitHub's emails.
 

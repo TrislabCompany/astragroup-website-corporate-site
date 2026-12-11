@@ -19,6 +19,7 @@ You don't create a site's repository yourself, and you don't customise the copy 
    `site.yaml` holds the site's published facts and is written from the site's intake (`tl-product-ideas`, `handoff-apply`). `site.schema.json` describes it; `scripts/init/sample-site.yaml` is an example. The script checks it first and changes nothing when it is wrong. Then it:
 
    - deletes every path of the manifest classes `template-only` and `sample` (`template-manifest.yaml`, which only the template has): the template's release skill and notes, the sample list `services`, and the script itself with its templates, `site.schema.json` and `site.yaml`;
+   - writes `ports.json` for the block `port_block`, and moves `docker-compose.yml` and the docs to it;
    - writes `src/site.config.ts`, `src/content.config.ts` (one collection for each list in `collections`), the brand values of `src/styles/tokens.css`, `README.md`, the header of `AGENTS.md`, `.github/CODEOWNERS`, the package name, the pages of `lighthouserc.json` and `.template-version`;
    - drops the language packs (`src/i18n/ui/`) and the legal text drafts of the languages the site doesn't have (`en` stays: it defines the strings' type), and gives each language without a draft a copy of the default language's;
    - sets the `security.txt` expiry just under a year ahead.
@@ -29,6 +30,7 @@ You don't create a site's repository yourself, and you don't customise the copy 
 | --- | --- | --- |
 | `name`, `domain`, `repo`, `github_team` | The site's name, its production domain, `<owner>/<repository>` and the code owners team | yes |
 | `template.version`, `template.commit` | The template release the copy comes from, for `.template-version` | yes |
+| `port_block` | The site's block of local ports, 10 to 99, given once ([local-ports.md](local-ports.md)) | yes |
 | `languages`, `description` | The languages (default first; `sl`, `en`, `hr`, `sr`, `it`, `de`) and the page description in each | yes |
 | `company` | Name, legal name, address, registration and VAT numbers, imprint notes, profiles: published data only | name, legal name, address |
 | `contact` | Role mailboxes by topic, the security mailbox, a map link: never a person's name, address or phone number | topics, security mailbox |
@@ -58,7 +60,7 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:4321>. The page reloads when you save a file. The dev server has no `/config.json`, so the footer shows `Environment: local` (see [configuration.md](configuration.md)).
+Open <http://localhost:21506>. The page reloads when you save a file. The dev server has no `/config.json`, so the footer shows `Environment: local` (see [configuration.md](configuration.md)).
 
 ## 3. Run the tests
 
@@ -81,7 +83,7 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` writes the site to `dist/`. `pnpm preview` serves `dist/` at <http://localhost:4321>.
+`pnpm build` writes the site to `dist/`. `pnpm preview` serves `dist/` at <http://localhost:21508>. Every port comes from `ports.json` ([local-ports.md](local-ports.md)).
 
 ## 5. Run the site as Cloudflare Pages serves it
 
@@ -90,19 +92,21 @@ pnpm preview
 ```sh
 pnpm build
 PLATFORM_ENVIRONMENT=local PUBLIC_GREETING=hello node scripts/write-config.mjs dist
-pnpm exec wrangler pages dev dist --port 8788
+pnpm pages
 ```
+
+`docker compose up -d --build` does the same in a container, and `docker compose down` stops it. Both use the port 21500, so run one at a time.
 
 Then check it:
 
 | Request | Answer |
 | --- | --- |
-| <http://localhost:8788/> | Leads to the default language, `/en` |
-| <http://localhost:8788/en/about> | The about page |
-| <http://localhost:8788/en/about/> | A redirect (308) to `/en/about` |
-| <http://localhost:8788/no-such-page> | The site's 404 page, with status 404 |
-| <http://localhost:8788/config.json> | `{"PLATFORM_ENVIRONMENT":"local","PUBLIC_GREETING":"hello"}` |
-| `curl -I http://localhost:8788/en` | The headers of `public/_headers` |
+| <http://localhost:21500/> | Leads to the default language, `/en` |
+| <http://localhost:21500/en/about> | The about page |
+| <http://localhost:21500/en/about/> | A redirect (308) to `/en/about` |
+| <http://localhost:21500/no-such-page> | The site's 404 page, with status 404 |
+| <http://localhost:21500/config.json> | `{"PLATFORM_ENVIRONMENT":"local","PUBLIC_GREETING":"hello"}` |
+| `curl -I http://localhost:21500/en` | The headers of `public/_headers` |
 
 Stop it with Ctrl+C. Run `pnpm build` again before you use `dist/` for anything else: `write-config.mjs` changed it.
 

@@ -24,7 +24,6 @@ At deploy, `scripts/write-config.mjs` writes `dist/config.json` from every setti
 {"PLATFORM_ENVIRONMENT":"staging","PLATFORM_VERSION":"v0.3.2","PUBLIC_CONTACT_EMAIL":"hello@example.com"}
 ```
 
-
 In the browser, read it only through `src/lib/config.ts`:
 
 ```ts
@@ -46,4 +45,4 @@ Values in `/config.json` are read in the browser, after the page has loaded. Con
 
 The next deploy to that Environment writes it into `/config.json`. For production, that is the next promotion.
 
-To try it locally, write it into a build: `pnpm build`, then `PLATFORM_ENVIRONMENT=local PUBLIC_CONTACT_EMAIL=hello@example.com node scripts/write-config.mjs dist`, and serve `dist/` with `pnpm exec wrangler pages dev dist` ([getting-started.md](getting-started.md)).
+To try it locally, write it into a build: `pnpm build`, then `PLATFORM_ENVIRONMENT=local PUBLIC_CONTACT_EMAIL=hello@example.com node scripts/write-config.mjs dist`, and serve `dist/` with `pnpm pages` ([getting-started.md](getting-started.md)).

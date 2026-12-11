@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+.astro
+.quality
+.wrangler
+.lighthouseci
+**/.env
+**/.env.*
+**/.dev.vars*
+**/*.log
