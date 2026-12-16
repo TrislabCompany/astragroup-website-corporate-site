@@ -17,7 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OFFSETS = { app: 0, app_dev: 6, app_preview: 8, inspector: 21 };
 /** The blocks a website may take; 10 is the template's own. */
 export const BLOCKS = { first: 10, last: 99 };
-const TEMPLATE_NAME = "tl-template-website";
+const TEMPLATE_NAME = "tl-product-website";
 
 /** The files that repeat the ports or the project name, which `set` rewrites. */
 export const REPEATED_IN = ["docker-compose.yml", "docs/local-ports.md", "docs/getting-started.md", "README.md"];

@@ -26,7 +26,7 @@ A release is not a tag a person pushes. It is the workflow **Release new version
 
 ## Steps
 
-1. **Find the repository:** `gh repo view --json nameWithOwner,isTemplate`. If it is a template repository, stop: a template deploys nowhere, and is released with `template-<type>/vX.Y.Z` tags by its maintainers.
+1. **Find the repository:** `gh repo view --json nameWithOwner,isTemplate`. If it is a template repository, stop: a template deploys nowhere, and its maintainers release it another way, never with this skill.
 2. **Read the state:** `git fetch origin --tags`, then `pnpm status` (or the deployments API in the docs) for dev, staging and production.
 3. **Check the preconditions** of the command, and stop with the reason when one fails:
    - `deploy`: the newest commit of `origin/main` has a *Deploy to dev* run.

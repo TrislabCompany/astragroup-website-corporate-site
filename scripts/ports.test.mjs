@@ -53,8 +53,8 @@ test("the word port is found on its own and in camelCase, not at the end of anot
 });
 
 test("a site named like the template can't take a block of its own", () => {
-  assert.throws(() => assertOwnName(11, "tl-template-website"), /package\.json/);
-  assert.doesNotThrow(() => assertOwnName(10, "tl-template-website"));
+  assert.throws(() => assertOwnName(11, "tl-product-website"), /package\.json/);
+  assert.doesNotThrow(() => assertOwnName(10, "tl-product-website"));
   assert.doesNotThrow(() => assertOwnName(11, "example-website"));
 });
 

@@ -71,7 +71,7 @@ test('the first matching rule gives the ownership', () => {
 test('the canary is the first active product of the template', () => {
   const catalog = {
     tenants: [
-      { slug: 'a', products: [{ repo: 'a-website-x', template: 'tl-template-website' }, { repo: 'a-webapp-old', template: 'tl-product-webapp', state: 'archived' }] },
+      { slug: 'a', products: [{ repo: 'a-website-x', template: 'tl-product-website' }, { repo: 'a-webapp-old', template: 'tl-product-webapp', state: 'archived' }] },
       { slug: 'b', products: [{ repo: 'b-webapp-y', template: 'tl-product-webapp', state: 'active' }, { repo: 'b-webapp-z', template: 'tl-product-webapp' }] },
     ],
   };

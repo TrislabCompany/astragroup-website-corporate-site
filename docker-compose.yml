@@ -1,7 +1,11 @@
 # The site as Cloudflare Pages serves it, on this machine only (docs/local-ports.md):
 #   docker compose up -d --build
 # `name` is the repository's name, so Docker Desktop shows one group per site.
+<<<<<<< this repository
 name: astragroup-website-corporate-site
+=======
+name: tl-product-website
+>>>>>>> v0.6.1
 
 services:
   site:

@@ -14,7 +14,7 @@ version: v0.1.0
 commit: <the full SHA of the template's tag>
 ```
 
-The template's releases are tags `template-<type>/vX.Y.Z` in its repository (for example `tl-template-website`), never `v*`, which would release this app. Each release has notes in the template repository, `docs/upgrading/template-vX.Y.Z.md`: whether it is breaking, what it requires, what it changes, and the upgrade steps.
+The template's releases are tags `template-<type>/vX.Y.Z` in its repository (for example `tl-product-website`), never `v*`, which would release this app. Each release has notes in the template repository, `docs/upgrading/template-vX.Y.Z.md`: whether it is breaking, what it requires, what it changes, and the upgrade steps.
 
 ## Who owns which file
 
