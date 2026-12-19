@@ -24,7 +24,7 @@ Every page has a canonical link, an `hreflang` link for each language it exists 
 To add a language:
 
 1. Add its code to `languages` in `src/site.config.ts`. TypeScript then asks for every text in that language (`description`, contact topic labels and so on).
-2. Add the interface strings: the template has packs for Croatian (`hr`), Italian (`it`), Serbian in the Latin script (`sr`) and German (`de`) in `src/i18n/ui/`, registered in `ui` in `src/i18n/index.ts`; they hold only interface strings, never site copy. A site made with `pnpm init-site` keeps only the packs of its own languages (and `en`, which defines the strings' type): copy a missing one from `tl-template-website`. For another language, copy `src/i18n/ui/en.ts` to `src/i18n/ui/<code>.ts`, translate the strings and register it there. A new code may also need a line in `territory` in `src/i18n/index.ts`, for the Open Graph locale.
+2. Add the interface strings: the template has packs for Croatian (`hr`), Italian (`it`), Serbian in the Latin script (`sr`) and German (`de`) in `src/i18n/ui/`, registered in `ui` in `src/i18n/index.ts`; they hold only interface strings, never site copy. A site made with `pnpm init-site` keeps only the packs of its own languages (and `en`, which defines the strings' type): copy a missing one from `tl-product-website`. For another language, copy `src/i18n/ui/en.ts` to `src/i18n/ui/<code>.ts`, translate the strings and register it there. A new code may also need a line in `territory` in `src/i18n/index.ts`, for the Open Graph locale.
 3. Add the content in `src/content/<collection>/<code>/`.
 
 The site doesn't detect the visitor's language; the visitor chooses it.
@@ -125,7 +125,7 @@ Once a year, for the year just ended, for example in January.
 2. Get the visits of the year. A site with analytics takes them from the analytics tool. A site without analytics takes the visits from Cloudflare traffic statistics. Say which one in `--visits-source`.
 3. Run:
 
-   ```
+   ```bash
    pnpm co2 --visits 120000 --visits-source "Cloudflare traffic statistics"
    ```
 

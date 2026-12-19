@@ -34,7 +34,7 @@ An existing site gets `ports.json`, `docker-compose.yml` and this page with a te
 pnpm ports set <the site's block, 11 to 99>
 ```
 
-`package.json`'s `name` must be the site repository's name first: with the template's name, `tl-template-website`, the command refuses, because the two would share one Compose project.
+`package.json`'s `name` must be the site repository's name first: with the template's name, `tl-product-website`, the command refuses, because the two would share one Compose project.
 
 It writes `ports.json`, names the Compose project after `package.json`'s `name`, and moves the numbers in this page, `docs/getting-started.md` and `README.md` (also the old 4321 and 8788). Until then `pnpm test` fails.
 

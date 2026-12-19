@@ -27,7 +27,7 @@ import { pathToFileURL } from 'node:url';
 export const ORG = 'TrislabCompany';
 /** The repository of each template; its releases are tags <template>/vX.Y.Z there. */
 export const TEMPLATE_REPOS = {
-  'template-website': 'tl-template-website',
+  'template-website': 'tl-product-website',
   'template-webapp': 'tl-product-webapp',
   'template-saas': 'tl-product-saas',
 };

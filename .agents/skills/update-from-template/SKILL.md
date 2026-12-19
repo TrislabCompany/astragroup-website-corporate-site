@@ -24,7 +24,7 @@ This file is owned by the platform and is the same in every template. A product 
   commit: <full sha of that tag's commit>
   ```
 
-- **The template repository** is `TrislabCompany/tl-template-website` for `template-website`, `TrislabCompany/tl-product-webapp` for `template-webapp` and `TrislabCompany/tl-product-saas` for `template-saas`. Its releases are tags `<template>/vX.Y.Z`.
+- **The template repository** is `TrislabCompany/tl-product-website` for `template-website`, `TrislabCompany/tl-product-webapp` for `template-webapp` and `TrislabCompany/tl-product-saas` for `template-saas`. Its releases are tags `<template>/vX.Y.Z`.
 - **Base** is the release in `.template-version`; **target** is the release this update brings.
 
 ## Steps
@@ -68,7 +68,7 @@ A repository created before `.template-version` existed has no base. Its first u
 
 ## Rules
 
-- One template minor per PR, the canary repository first (for the website template, the first `active` repository of `tl-template-website` in `catalog/products.yaml` of `tl-cloud-infrastructure`, today `trislab-website-corporate-site`).
+- One template minor per PR, the canary repository first (for the website template, the first `active` repository of `tl-product-website` in `catalog/products.yaml` of `tl-cloud-infrastructure`, today `trislab-website-corporate-site`).
 - Never `git merge` the template, and never fetch its tags into `refs/tags`.
 - Never touch `product` paths or project skills. Never merge or approve the PR.
 - When the target replaces this skill, finish the update with the version you started with, and say so in the PR.
