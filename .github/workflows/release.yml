@@ -52,7 +52,7 @@ jobs:
 
   release:
     needs: initialised
-    # A template repository releases nowhere; it is released by template-release.yml. Neither does a
+    # A template repository releases nowhere; it is released by release-please.yml. Neither does a
     # repository whose init PR is not merged.
     if: github.ref == 'refs/heads/main' && !github.event.repository.is_template && needs.initialised.outputs.done == 'true'
     runs-on: ubuntu-24.04

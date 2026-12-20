@@ -28,7 +28,18 @@
       "Bash(git push * --follow-tags*)",
       "Bash(git push *refs/tags/*)",
       "Read(**/.env)",
-      "Read(**/.env.*)"
+      "Read(**/.env.*)",
+      "Bash(gh pr merge*)",
+      "Bash(git push --force*)",
+      "Bash(git worktree remove --force*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_hook.py\"" }]
+      }
     ]
   }
 }
